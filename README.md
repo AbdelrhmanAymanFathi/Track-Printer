@@ -8,6 +8,27 @@ Use **Windows Server as the only print server** for the HP Color LaserJet MFP M6
 
 There is no Linux/CUPS print gateway in this design.
 
+## Required network topology
+
+The physical HP printer is connected by Ethernet to the router, and the Windows Server is also connected by Ethernet to that same router. Both must be reachable on the same local network (preferably the same subnet/VLAN). The router is only providing LAN connectivity; Windows Server is the print server.
+
+```text
+Windows clients ──LAN──┐
+                       ├── Router / LAN switch
+Windows Server ──LAN───┤
+HP printer ──────LAN───┘
+```
+
+Give the printer and Windows Server stable addresses (DHCP reservations are recommended). The server must be able to reach the printer on TCP port 9100, and clients must be able to reach the server's shared printer. If the router has guest Wi-Fi isolation, VLAN separation, or client isolation enabled, allow the required traffic between these devices or place them on the same trusted LAN. Do not configure internet port forwarding for the printer or dashboard.
+
+Before creating the queue, verify from Windows Server:
+
+```powershell
+Test-NetConnection -ComputerName "<PRINTER-IP>" -Port 9100
+```
+
+The result should show `TcpTestSucceeded : True`. Replace `<PRINTER-IP>` with the printer's current LAN address when running the setup script.
+
 ## What is implemented
 
 1. **Print sharing:** `setup_windows_server.ps1` installs the Windows Print Server role, creates a TCP/IP queue to the printer on RAW port 9100, shares it as `Delton-M680`, enables “keep printed jobs,” and enables applicable Windows printer-sharing firewall rules.
@@ -38,7 +59,7 @@ The repository intentionally does **not** contain the live database, printer cer
 ## Windows Server prerequisites
 
 - A supported Windows Server installation on the same LAN as the printer and client computers.
-- A stable/reserved IP address for the server.
+- A stable/reserved IP address for the server and printer; both are wired to the same router/LAN as described above.
 - Network access from the server to the printer’s TCP port 9100.
 - Python 3 installed so `py.exe` or `python.exe` is available to the administrator who starts the dashboard.
 - A signed HP printer driver installed on the server. The script’s default driver name is `HP Universal Printing PCL 6`; the exact name must match `Get-PrinterDriver`. The script can also install a driver INF when `-DriverInf` is provided.
