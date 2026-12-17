@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+# Local print data and configuration
+jobs.db*
+printer.pem
+last_page.html
+files/*
+!files/.gitkeep
+work.txt
+personal.txt
+
+# Windows deployment/runtime state
+captured-jobs.json
+spool-capture.log
