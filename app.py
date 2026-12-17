@@ -230,7 +230,8 @@ def table(head, rows):
 CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Cairo,'Noto Sans Arabic',sans-serif;background:#eef2f7;color:#182139}
 header{background:linear-gradient(120deg,#101934,#314986);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #d5ad56;box-shadow:0 4px 18px #10193426}
-h1{margin:0;font-size:22px}h2{font-size:16px;margin:0;padding:14px 16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:176px;height:70px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 10px}
+.brand span{font-size:20px;font-weight:700}h2{font-size:16px;margin:0;padding:14px 16px}
 main{max-width:1280px;margin:auto;padding:20px}
 .pill{background:#ffffff18;border:1px solid #ffffff26;border-radius:20px;padding:7px 13px;font-size:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#42df91;margin-left:8px;animation:p 1.5s infinite}
@@ -338,7 +339,8 @@ def page(q):
                    for n, v in (("الكل", ""), ("الشخصي", LABELS[1]), ("محتاج مراجعة", LABELS[2])))
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Delton | سجل الطباعة</title><style>{CSS}</style></head><body>
-<header><h1>Delton · سجل الطباعة</h1><div class="pill" id="conn"><span class="dot"></span><span id="state">{esc(status)}</span></div></header>
+<header><div class="brand"><img src="/assets/delton-logo.png" alt="Delton"><span>سجل الطباعة</span></div>
+<div class="pill" id="conn"><span class="dot"></span><span id="state">{esc(status)}</span></div></header>
 <main><form class="bar"><input type="search" name="q" value="{esc(q)}" placeholder="ابحث باسم مستخدم أو ملف أو تاريخ">
 <button class="btn">بحث</button>{tabs}<a class="btn" href="/csv">تحميل CSV</a>
 <label class="btn">استيراد سجل<input type="file" accept=".html,.htm" id="f" hidden></label>
@@ -436,6 +438,18 @@ class Web(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local(): return
         u = urlparse(self.path)
+        if u.path == "/assets/delton-logo.png":
+            path = os.path.join(BASE, "assets", "delton-logo.png")
+            if not os.path.isfile(path):
+                return self.send("not found", "text/plain", 404)
+            with open(path, "rb") as f:
+                data = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.end_headers()
+            return self.wfile.write(data)
         if u.path.startswith("/download/"):
             name = unquote(u.path[10:])
             if name not in [f["file"] for f in archive()]:

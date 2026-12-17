@@ -34,7 +34,7 @@ The setup script installs the Print Server role, creates a TCP/IP printer queue 
 
 ## Data and configuration
 
-The app uses only the Python standard library. On Windows Server, database, certificate, spool archive, and classification files are kept under `%ProgramData%\TrackPrinter`. Local data and printer credentials are excluded from Git.
+The app uses only the Python standard library. The Delton logo is served locally from `assets/delton-logo.png`. On Windows Server, database, certificate, spool archive, and classification files are kept under `%ProgramData%\TrackPrinter`. Local data and printer credentials are excluded from Git.
 
 The HP job-log page URL is intentionally not hard-coded. `start_windows_server.ps1` prompts for it; the environment variable `LOG_URL` can also be set for manual launches. The app binds to loopback only; do not expose its unauthenticated dashboard directly to the LAN.
 

@@ -93,6 +93,13 @@ foreach ($file in @("app.py", "start_windows_server.ps1", "watch_windows_spool.p
     }
     Copy-Item -LiteralPath $source -Destination (Join-Path $InstallDirectory $file) -Force
 }
+$logoSource = Join-Path $sourceDirectory "assets\delton-logo.png"
+if (-not (Test-Path -LiteralPath $logoSource)) {
+    throw "Company logo is missing: $logoSource"
+}
+$assetsDirectory = Join-Path $InstallDirectory "assets"
+New-Item -ItemType Directory -Force -Path $assetsDirectory | Out-Null
+Copy-Item -LiteralPath $logoSource -Destination (Join-Path $assetsDirectory "delton-logo.png") -Force
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 & icacls.exe $InstallDirectory /inheritance:r /grant:r `

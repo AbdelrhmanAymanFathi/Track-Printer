@@ -63,6 +63,15 @@ class CaptureEndpointTests(unittest.TestCase):
             self.assertEqual(response.read(), b"windows-spool-bytes")
             self.assertIn("filename*=UTF-8''", response.headers["Content-Disposition"])
 
+    def test_company_logo_is_served_locally(self):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{self.server.server_port}/assets/delton-logo.png"
+        )
+        with urllib.request.urlopen(request) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Content-Type"], "image/png")
+            self.assertTrue(response.read().startswith(b"\x89PNG\r\n\x1a\n"))
+
 
 if __name__ == "__main__":
     unittest.main()
