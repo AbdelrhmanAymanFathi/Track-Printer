@@ -229,9 +229,9 @@ def table(head, rows):
 
 CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Cairo,'Noto Sans Arabic',sans-serif;background:#eef2f7;color:#182139}
-header{background:linear-gradient(120deg,#101934,#314986);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #d5ad56;box-shadow:0 4px 18px #10193426}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:176px;height:70px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 10px}
-.brand span{font-size:20px;font-weight:700}h2{font-size:16px;margin:0;padding:14px 16px}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(120deg,#101934,#314986);color:#fff;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid #d5ad56;box-shadow:0 3px 12px #10193420}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:144px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:4px 8px}
+.brand span{font-size:18px;font-weight:700}h2{font-size:16px;margin:0;padding:14px 16px}
 main{max-width:1280px;margin:auto;padding:20px}
 .pill{background:#ffffff18;border:1px solid #ffffff26;border-radius:20px;padding:7px 13px;font-size:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#42df91;margin-left:8px;animation:p 1.5s infinite}
@@ -252,7 +252,7 @@ select{border:0;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px}
 .modal-backdrop{position:fixed;inset:0;background:#10193499;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .modal-backdrop.open{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px #10193455}
 .modal h2{padding:0 0 14px}.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upload-grid input{width:100%}.upload-grid .full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-@media(max-width:700px){main{padding:12px}header{padding:14px}.bar input[type=search]{flex-basis:100%}.upload-grid{grid-template-columns:1fr}th,td{padding:9px 10px}}
+@media(max-width:700px){main{padding:12px}header{padding:6px 12px}.brand{gap:7px}.brand img{width:112px;height:40px;padding:3px 6px}.brand span{font-size:16px}.pill{padding:5px 9px}.bar input[type=search]{flex-basis:100%}.upload-grid{grid-template-columns:1fr}th,td{padding:9px 10px}}
 """
 
 JS = """
